@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "Mini Ledger API",
+    "_postman_id": "ledger-001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "access", "value": "" }
+  ],
+
+  "item": [
+
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Content-Type","value":"application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\":\"almas\",\n  \"password\":\"12345678\"\n}"
+        },
+        "url": "{{base_url}}/api/auth/register/"
+      }
+    },
+
+    {
+      "name": "Login (Get Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Content-Type","value":"application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\":\"almas\",\n  \"password\":\"12345678\"\n}"
+        },
+        "url": "{{base_url}}/api/token/"
+      }
+    },
+
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Authorization","value":"Bearer {{access}}"},
+          {"key":"Content-Type","value":"application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Rahim\",\n  \"phone\":\"017111\",\n  \"address\":\"Dhaka\"\n}"
+        },
+        "url": "{{base_url}}/api/customers/"
+      }
+    },
+
+    {
+      "name": "List Customers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key":"Authorization","value":"Bearer {{access}}"}
+        ],
+        "url": "{{base_url}}/api/customers/"
+      }
+    },
+
+    {
+      "name": "Add Ledger Entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key":"Authorization","value":"Bearer {{access}}"},
+          {"key":"Content-Type","value":"application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\":1,\n  \"type\":\"credit\",\n  \"amount\":500,\n  \"note\":\"Loan\",\n  \"entry_date\":\"2026-02-09\"\n}"
+        },
+        "url": "{{base_url}}/api/ledger/"
+      }
+    },
+
+    {
+      "name": "List Ledger (Filter)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key":"Authorization","value":"Bearer {{access}}"}
+        ],
+        "url": "{{base_url}}/api/ledger/?customer=1&type=credit"
+      }
+    },
+
+    {
+      "name": "Customer Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key":"Authorization","value":"Bearer {{access}}"}
+        ],
+        "url": "{{base_url}}/api/customers/1/summary/"
+      }
+    }
+
+  ]
+}
